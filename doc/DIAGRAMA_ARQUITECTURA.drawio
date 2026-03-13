@@ -1,0 +1,277 @@
+<mxfile host="app.diagrams.net" modified="2026-03-12T23:59:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="expected-style" name="Arquitectura-Esperada">
+    <mxGraphModel dx="1820" dy="1020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Motor de Reglas de Reembolso Medico - Arquitectura y Diseno" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=22;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="30" y="16" width="1200" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel-reusable" value="Reusable Component" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="300" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="iMotor" value="&lt;&lt;interface&gt;&gt; IMotorReglas\n+ evaluar(solicitud)\n+ ejecutarAccion(id, accion)\n+ accionesPermitidas(estado)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0EA5E9;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="55" y="110" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel-core" value="Rule Engine Core" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="70" width="810" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="motor" value="MotorReglas\n- evaluador: EvaluadorReglas\n- maquinaEstados: MaquinaEstados\n+ evaluar(solicitud)\n+ ejecutarAccion(solicitud, accion)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="120" width="360" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="iEval" value="&lt;&lt;interface&gt;&gt; IEvaluador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="120" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="eval" value="EvaluadorReglas\nOrquesta evaluacion de reglas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="770" y="220" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="iRegla" value="&lt;&lt;interface&gt;&gt; IRegla\n+ evaluar(solicitud): ResultadoRegla" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="310" width="340" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="resEval" value="ResultadoEvaluacion\n+ aprobable: boolean\n+ decision: DecisionEvaluacion\n+ causasRechazo: List&lt;String&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="770" y="330" width="360" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel-state" value="State Pattern and Actions" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="70" width="960" height="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="iState" value="&lt;&lt;interface&gt;&gt; IState\n+ submit()\n+ startReview()\n+ evaluate()\n+ approve()\n+ reject()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="120" width="190" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="stateNodes" value="DraftState   SubmittedState   UnderReviewState   ApprovedState   RejectedState" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="300" width="490" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="stateFlow" value="State Transition\nDraft -&gt; Submitted -&gt; UnderReview\nUnderReview -&gt; Approved | Rejected\nApproved/Rejected son terminales" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A855F7;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="120" width="380" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel-domain" value="Reimbursement Request Domain" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#22C55E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="530" width="1020" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="tipoSol" value="TipoSolicitud\nMEDICAMENTO\nPROCEDIMIENTO\nURGENCIAS\nEXAMENES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="170" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="solicitud" value="SolicitudReembolso\n- id: String\n- tipo: TipoSolicitud\n- valorSolicitado: double\n- fechaEvento: LocalDate\n- documentos: List&lt;Documento&gt;\n- paciente: InfoPaciente\n- prestador: InfoPrestador\n- estado: EstadoSolicitud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="260" y="590" width="330" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="pac" value="InfoPaciente\n- identificacion\n- edad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="620" y="590" width="170" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="pres" value="InfoPrestador\n- identificacion\n- nombre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="810" y="590" width="200" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="doc" value="Documento\n- tipo: TipoDocumento\n- nombreArchivo: String" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="620" y="710" width="390" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="acc" value="Accion\nSUBMIT\nSTART_REVIEW\nEVALUATE\nAPPROVE\nREJECT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="760" width="170" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="panel-rules" value="Reglas" style="swimlane;startSize=28;rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="530" width="1090" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="ReglaDocumentacionMinima\nValida documentos por tipo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="590" width="330" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="ReglaVentanaTiempo\nValida maximo 60 dias" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="590" width="330" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="ReglaMontoMaximo\nValida tope por tipo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1810" y="590" width="330" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="ReglaPrestadorHabilitado\nValida prestador en catalogo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="700" width="510" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" value="ReglaCoherenciaDatos\nValida consistencia minima" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="700" width="500" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="config" value="RuleConfigurator\n- montos maximos\n- documentos requeridos\n- ventana de tiempo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="820" width="450" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="catalogo" value="CatalogoPrestadores\nProveedores habilitados" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="840" width="250" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="principios" value="SOLID\n- SRP\n- OCP\n- LSP\n- ISP\n- DIP\n\nGRASP\n- Controller\n- Polymorphism\n- Low Coupling\n- High Cohesion\n- Pure Fabrication" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="800" width="290" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend" value="LEGEND\n-> association\n*-- composition\no-- aggregation\n..&gt; dependency\n&lt;|.. implementation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1010" width="300" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="comment" value="Comentario:\nPaneles separados por contexto para lectura ejecutiva.\nMenos cruces, conectores ortogonales y texto sintetico." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1010" width="520" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eA" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=block;strokeColor=#1D4ED8;" edge="1" parent="1" source="motor" target="iMotor"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eB" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#1D4ED8;" edge="1" parent="1" source="motor" target="iRegla"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eC" value="orquesta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#1D4ED8;" edge="1" parent="1" source="eval" target="resEval"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eD" value="depends" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#16A34A;" edge="1" parent="1" source="solicitud" target="pac"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eE" value="depends" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#16A34A;" edge="1" parent="1" source="solicitud" target="pres"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eF" value="contains" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#16A34A;" edge="1" parent="1" source="solicitud" target="doc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eG" value="configura" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#D97706;" edge="1" parent="1" source="config" target="catalogo"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="class-domain" name="Clases-Dominio">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="d-title" value="Diagrama de Clases - Dominio" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-solicitud" value="SolicitudReembolso&#xa;-------------------------&#xa;+ identificador: String&#xa;+ tipo: TipoSolicitud&#xa;+ valorSolicitado: double&#xa;+ fechaEvento: LocalDate&#xa;+ estado: EstadoSolicitud&#xa;+ evaluada: boolean" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="360" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-paciente" value="InfoPaciente&#xa;-------------------------&#xa;+ identificacion: String&#xa;+ edad: int" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="460" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-prestador" value="InfoPrestador&#xa;-------------------------&#xa;+ identificacion: String&#xa;+ nombre: String" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="450" y="460" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-documento" value="Documento&#xa;-------------------------&#xa;+ tipo: TipoDocumento&#xa;+ nombreArchivo: String" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="460" width="320" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-resregla" value="ResultadoRegla&#xa;-------------------------&#xa;+ nombreRegla: String&#xa;+ cumple: boolean&#xa;+ justificacion: String" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="120" width="330" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-reseval" value="ResultadoEvaluacion&#xa;-------------------------&#xa;+ decision: DecisionEvaluacion&#xa;+ resultadosReglas: List&lt;ResultadoRegla&gt;&#xa;+ esAprobable(): boolean&#xa;+ causasRechazo(): List&lt;String&gt;" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="340" width="430" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-enums" value="Enums&#xa;TipoSolicitud&#xa;TipoDocumento&#xa;EstadoSolicitud&#xa;Accion&#xa;DecisionEvaluacion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="120" width="360" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d-note" value="Comentario: este diagrama separa solo clases de dominio y resultados para mejorar lectura y evaluacion academica." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="100" y="650" width="1510" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="de1" value="composicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#334155;" edge="1" parent="1" source="d-solicitud" target="d-paciente"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de2" value="composicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#334155;" edge="1" parent="1" source="d-solicitud" target="d-prestador"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de3" value="composicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#334155;" edge="1" parent="1" source="d-solicitud" target="d-documento"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de4" value="agregacion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#334155;" edge="1" parent="1" source="d-reseval" target="d-resregla"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de5" value="usa enums" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#334155;" edge="1" parent="1" source="d-solicitud" target="d-enums"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="class-engine" name="Clases-Motor-y-Reglas">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="e-title" value="Diagrama de Clases - Motor, Reglas y Estados" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-motor" value="MotorReglas (Facade)&#xa;-------------------------&#xa;- evaluador: EvaluadorReglas&#xa;- maquinaEstados: MaquinaEstados&#xa;- ultimoResultado: ResultadoEvaluacion&#xa;+ evaluar(solicitud)&#xa;+ ejecutarAccion(solicitud, accion)&#xa;+ accionesPermitidas(solicitud)" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2410C;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="460" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-evaluador" value="EvaluadorReglas&#xa;-------------------------&#xa;- reglas: List&lt;IRegla&gt;&#xa;+ evaluar(solicitud): ResultadoEvaluacion" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="150" y="470" width="360" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-iregla" value="&lt;&lt;interface&gt;&gt; IRegla&#xa;-------------------------&#xa;+ evaluar(solicitud): ResultadoRegla" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="470" width="320" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-reglas" value="Reglas concretas&#xa;-------------------------&#xa;ReglaDocumentacionMinima&#xa;ReglaVentanaTiempo&#xa;ReglaMontoMaximo&#xa;ReglaPrestadorHabilitado&#xa;ReglaCoherenciaDatos" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="470" width="500" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-icatalogo" value="&lt;&lt;interface&gt;&gt; ICatalogoPrestadores&#xa;-------------------------&#xa;+ estaHabilitado(id): boolean" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;align=left;spacingLeft=8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="720" width="350" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-catalogo" value="CatalogoPrestadoresEnMemoria&#xa;-------------------------&#xa;- habilitados: Set&lt;String&gt;&#xa;+ estaHabilitado(id): boolean" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="720" width="360" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-maquina" value="MaquinaEstados&#xa;-------------------------&#xa;- transiciones: Map&#xa;+ accionesPermitidas(estado)&#xa;+ esAccionValida(estado, accion)&#xa;+ obtenerEstadoDestino(estado, accion)&#xa;+ esEstadoTerminal(estado)" style="swimlane;startSize=26;rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="110" width="500" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-errors" value="Excepciones&#xa;-------------------------&#xa;AccionNoPermitidaError&#xa;EvaluacionRequeridaError&#xa;TransicionInvalidaError" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="390" width="500" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-note" value="Comentario: esta hoja separa los servicios del dominio para revisar SOLID (SRP, OCP, DIP) sin ruido de entidades." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="150" y="900" width="1530" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ee1" value="composicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#C2410C;" edge="1" parent="1" source="e-motor" target="e-evaluador"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee2" value="composicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=diamondThin;strokeColor=#C2410C;" edge="1" parent="1" source="e-motor" target="e-maquina"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee3" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#047857;" edge="1" parent="1" source="e-evaluador" target="e-iregla"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee4" value="implementan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=block;strokeColor=#047857;" edge="1" parent="1" source="e-reglas" target="e-iregla"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee5" value="depende" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#047857;" edge="1" parent="1" source="e-reglas" target="e-icatalogo"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee6" value="implementa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=block;strokeColor=#047857;" edge="1" parent="1" source="e-catalogo" target="e-icatalogo"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee7" value="lanza" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#6B7280;" edge="1" parent="1" source="e-motor" target="e-errors"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ee8" value="lanza" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#6B7280;" edge="1" parent="1" source="e-maquina" target="e-errors"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="capas-dependencias" name="Capas-Dependencias-PasoAPaso">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="k-title" value="Arquitectura por Capas y Dependencias (sin islas)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="k-l1" value="Capa 1: Consumidor&#xa;Recibe: solicitud/accion de usuario" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-l2" value="Capa 2: MotorReglas (Facade)&#xa;Recibe: Solicitud + Accion&#xa;Llama: EvaluadorReglas y MaquinaEstados&#xa;Combina: evaluacion + transicion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="440" y="100" width="420" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-l3a" value="Capa 3A: EvaluadorReglas&#xa;Llama: IRegla (R1..R5)&#xa;Valida: decision global" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;" vertex="1" parent="1">
+          <mxGeometry x="920" y="90" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-l3b" value="Capa 3B: MaquinaEstados&#xa;Valida: accion/estado&#xa;Retorna: estado destino" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;" vertex="1" parent="1">
+          <mxGeometry x="920" y="210" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-l4" value="Capa 4: Reglas y Catalogo&#xa;R1..R5 implementan IRegla&#xa;R4 consulta ICatalogoPrestadores" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="100" width="400" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-l5" value="Capa 5: Dominio y Resultado&#xa;SolicitudReembolso, Documento, Paciente, Prestador, ResultadoEvaluacion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="300" width="520" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="k-state" value="State => Polimorfismo (arriba)&#xa;Planteado: IState + DraftState + SubmittedState + UnderReviewState + ApprovedState + RejectedState&#xa;Version actual: MaquinaEstados (tabla) por simplicidad" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="1640" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="k-step" value="Paradigma paso a paso:&#xa;1) Usuario envia accion&#xa;2) MotorReglas valida estado/transicion&#xa;3) Si aplica, evalua reglas R1..R5&#xa;4) Combina resultado + transicion&#xa;5) Retorna solicitud y/o resultado" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="80" y="610" width="760" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="k-principio" value="Que principio planteo y por que aqui no?&#xa;- State clasico (polimorfismo): util cuando cada estado tiene logica compleja propia.&#xa;- Aqui se uso tabla de transiciones para reducir complejidad del ejercicio (SRP + simplicidad KISS).&#xa;- OCP y DIP se aplican fuerte en reglas/catalogo." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="880" y="610" width="840" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ke1" value="usa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#374151;" edge="1" parent="1" source="k-l1" target="k-l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke2" value="llama" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#C2410C;" edge="1" parent="1" source="k-l2" target="k-l3a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke3" value="llama" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#C2410C;" edge="1" parent="1" source="k-l2" target="k-l3b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke4" value="consulta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#047857;" edge="1" parent="1" source="k-l3a" target="k-l4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke5" value="recibe/retorna" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#1D4ED8;" edge="1" parent="1" source="k-l2" target="k-l5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke6" value="evalua" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#047857;" edge="1" parent="1" source="k-l3a" target="k-l5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ke7" value="transicion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;strokeColor=#6D28D9;" edge="1" parent="1" source="k-l3b" target="k-l5"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
